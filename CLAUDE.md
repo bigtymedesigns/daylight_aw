@@ -5,16 +5,11 @@ Public docs: `README.md` (repo map, update routine), `docs/BUILD_SPEC.md`, `docs
 Decision history: `CHANGELOG.md` (public, per version) + the current stage decision log in `docs/claude/`.
 
 ## Rules
-- Johan commits and pushes himself (GitHub Desktop). Never run git commit, push, reset or rebase.
-- Before any build, release or irreversible change: list the plan, recommended additions and 2–4 acceptance criteria, then wait for Yes/No. Small normal tweaks need no Yes/No.
-- Only hand over code that passed your own build/tests. Say what can only be tested by Johan (REAPER checklist, listening, Mac/AU, CI).
-- Clearly separate verified (built, ran, tested) from assumed. Mention hidden costs or risks up front.
-- Push back when there's a clearly better, simpler or more robust way: alternative, why, trade-off – then follow Johan's choice.
-- Show a mockup before visible UI changes.
+Shared rules (Yes/No, small tweaks, tests, hand-over checklist, commits and new chats, stage routine): the global `~/.claude/CLAUDE.md`. Daylight_aw specifics:
+- Johan-only checks: REAPER checklist, listening, Mac/AU, CI.
+- Any change that could alter sound is never a small tweak (sound must stay bit-identical to the original Airwindows code).
 - This repo is public (AGPL). Nothing private goes in it; `docs/claude/` is visible to everyone once pushed.
-
-## Stage routine
-- "stage start" / "checkpoint" / "stage close" follow the project workflow: decisions go to the stage decision log; checkpoint updates HANDOFF.md only; stage close merges the log, archives to `docs/claude/_archive/`, overwrites HANDOFF.md with "now", and ends with a ready-to-copy commit headline.
+- Decision log: the current stage log in `docs/claude/`; stage close merges it, archives to `docs/claude/_archive/`.
 
 ## Project specifics
 - Toolchain (checked 2026-11-26): VS Build Tools 2022 17.14 (MSVC 14.44, Windows SDK 10.0.26100), CMake 3.31 + Ninja bundled with it, Python 3.15, Git. Same generator as CI (`windows-2022`). CMake is **not on PATH**: use the full path below or a "Developer PowerShell for VS 2022".
