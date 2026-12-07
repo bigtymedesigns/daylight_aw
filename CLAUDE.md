@@ -5,6 +5,7 @@ Public docs: `README.md` (repo map, update routine), `docs/BUILD_SPEC.md`, `docs
 Decision history: `CHANGELOG.md` (public, per version) + the current stage decision log in `docs/claude/`.
 
 ## Rules
+Never copy global rules here; point to the global file.
 Shared rules (Yes/No, small tweaks, tests, hand-over checklist, commits and new chats, stage routine): the global `~/.claude/CLAUDE.md`. Daylight_aw specifics:
 - Johan-only checks: REAPER checklist, listening, Mac/AU, CI.
 - Any change that could alter sound is never a small tweak (sound must stay bit-identical to the original Airwindows code).
@@ -22,5 +23,5 @@ Shared rules (Yes/No, small tweaks, tests, hand-over checklist, commits and new 
 - Test: `.\build\DaylightTests_artefacts\Release\DaylightTests.exe` (null tests, state, layouts). Snapshots: add `--snapshots snapshots`. pluginval, sanitizers, TSan and auval run only in CI (`.github/workflows/build.yml`).
 - Output: `build\Daylight_aw_artefacts\Release\VST3\Daylight_aw.vst3` (Johan installs to `C:\Program Files\Common Files\VST3\` himself).
 - Key paths: `manifest/effects.json` (effect list + `release` block), `layouts/`, `themes/`, `src/` (`dsp`, `gui`, `PluginProcessor.*`), `tests/`, `tools/`, `third_party/airwin_consolidated` (never edit the Airwindows DSP).
-- Never rename or remove an effect `id` or reorder parameter slots; old sessions depend on them. Sound must stay bit-identical to the original Airwindows code.
+- Never rename or remove an effect `id` or reorder parameter slots; old sessions depend on them.
 - Release steps: `docs/RELEASING.md` (version in `CMakeLists.txt` and manifest `release` must match; rebuild the manual).
