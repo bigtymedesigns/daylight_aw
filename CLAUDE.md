@@ -19,7 +19,7 @@ Shared rules (Yes/No, small tweaks, tests, hand-over checklist, commits and new 
   1. `python tools/gen_effects.py` (after any manifest/layout change; CI checks with `--check`)
   2. `& $cmake -S . -B build -G "Visual Studio 17 2022" -A x64`
   3. `& $cmake --build build --config Release --parallel --target Daylight_aw_VST3 DaylightTests`
-  First configure downloads JUCE 8.0.15; a full build compiles 531 effect units (long – run in the background).
+  First configure downloads JUCE 8.0.18-security; a full build compiles 531 effect units (long – run in the background).
 - Test: `.\build\DaylightTests_artefacts\Release\DaylightTests.exe` (null tests, state, layouts). Snapshots: add `--snapshots snapshots`. pluginval, sanitizers, TSan and auval run only in CI (`.github/workflows/build.yml`).
 - Output: `build\Daylight_aw_artefacts\Release\VST3\Daylight_aw.vst3` (Johan installs to `C:\Program Files\Common Files\VST3\` himself).
 - Key paths: `manifest/effects.json` (effect list + `release` block), `layouts/`, `themes/`, `src/` (`dsp`, `gui`, `PluginProcessor.*`), `tests/`, `tools/`, `third_party/airwin_consolidated` (never edit the Airwindows DSP).

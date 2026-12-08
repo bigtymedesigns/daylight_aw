@@ -1,26 +1,28 @@
-# Daylight_aw – HANDOFF (2026-11-26, 1.1 stage closed)
+# Daylight_aw – HANDOFF (2026-12-08, 1.2.0 ready to commit)
 
 Holds only "now"; overwritten each checkpoint/stage close, older versions live in git history.
-Decision history: `CHANGELOG.md` (public, per version) and `docs/BUILD_SPEC.md`. Stage files of 1.1 (plan, change list, decision log, coding progress up to 1.0): `docs/claude/_archive/`. Working rules: `CLAUDE.md` (repo root).
+Decision history: `CHANGELOG.md` (public, per version) and `docs/BUILD_SPEC.md`. Stage files of 1.1: `docs/claude/_archive/`. Working rules: `CLAUDE.md` (repo root).
 
 ## Status
-- **1.1.0 released** on GitHub (commit d30da65; CI run #21 all green). 533 effects (Airwindows Consolidated pin 91b3343).
-- ⚠ The release was published with tag **`1.1.0`** (no "v"): the release job only attaches the download zips for `v*` tags. Fix: see Johan's to-dos.
-- Work happens in Claude Code on Johan's PC. Toolchain + build/test commands: `CLAUDE.md`. The local `build/` folder holds the compiled effects (next build is fast; deleting it means ~35 min again).
-- Manual tools: Chromium for Playwright is installed for Johan's user (`AppData\Local\ms-playwright`); the Python packages were in a temporary venv – reinstall `playwright` (and `fonttools` for fonts) when needed.
+- 1.1.0 is released with its three zips (tag `v1.1.0`, the 1.1.0 tag mix-up is fixed).
+- **1.2.0 prepared locally, not committed yet**: 534 effects. New: Meltdown (Airwindows 2026-11-27, Dynamics). 5 info texts updated
+  (BezEQ4, Meltdown, PunchyDeluxe2, Weave, WoodenChest). Airwindows Consolidated pin d5f0b93, which has no code changes to other effects.
+  JUCE 8.0.15 → 8.0.18-security. The release job now accepts tags without "v". `tools/sync_upstream.py` now copies in effects that are new in the manifest.
+- Verified on bigfish: Release build OK, `DaylightTests --snapshots`: 7136 checks, 0 failed (incl. Meltdown null test). Manual rebuilt (534 effects, 1.2.0).
+- Work happens in Claude Code on Johan's PC. Toolchain + build/test commands: `CLAUDE.md`. The local `build/` folder holds the compiled effects.
+- Manual tools: Chromium for Playwright is installed for Johan's user (`AppData\Local\ms-playwright`, v1255 = playwright 1.65); the Python package goes in a temporary venv.
 
 ## Next step
-Next update = new Airwindows effects when they appear: `tools/sync_upstream.py` report → add effects (manifest: since, released, category, description) → version + `release.previous` → CHANGELOG + manual → local build/tests → Johan commits → CI → release with a **`v`** tag (`docs/RELEASING.md`).
+Johan commits + pushes → CI green → release `v1.2.0` on github.com (`docs/RELEASING.md`) → Claude checks the zips.
+Share link: https://github.com/bigtymedesigns/daylight_aw/releases/latest
 
 ## Open items
-- Optional workflow hardening: let the release job also accept tags without "v" (small change to `.github/workflows/build.yml`), so this can't happen again.
 - Later ideas: MIDI learn (see archived 1.1 plan, "Later"); Mac signing/notarisation (friend).
-- "Latest versions only" check box placement was not mocked up; Johan approved the build as is.
+- Upstream has no Airwindopedia text yet for 13 effects (e.g. PointyDeluxe2, ConsoleX3); they arrive with later syncs.
 
 ## Johan's to-dos
-- Fix the 1.1.0 downloads: on github.com → Releases → Daylight_aw 1.1.0 → Edit → tag: type `v1.1.0`, "Create new tag on publish" → Update release. The new tag starts a build that attaches the three zips (~40 min). Then delete the old tag: Tags → `1.1.0` → Delete, and locally `git tag -d 1.1.0` (also the stray `git tag -d 1.0.0`).
-- Commit the stage close (headline in the chat).
-- claude.ai mirror: replace `HANDOFF.md` in the Daylight project with this file; the old `claude/Daylight_1.1_Plan.md` and `Daylight_Coding_Progress` copies there can go (masters are archived in the repo).
+- Commit + push 1.2.0, wait for green Actions, then publish release `v1.2.0` (paste the CHANGELOG 1.2.0 section).
+- REAPER check of Meltdown and a quick listening test.
 
 ## Starter line
-*"stage start: Daylight_aw update – add the new Airwindows effects. Read CLAUDE.md and docs/claude/HANDOFF.md; confirm status and next step in 2–3 lines before you start."*
+*"Daylight_aw: next Airwindows update. Read CLAUDE.md and docs/claude/HANDOFF.md; confirm status and next step in 2–3 lines before you start."*

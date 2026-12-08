@@ -68,6 +68,8 @@ def main():
             up = up_aw / f
             if not up.exists():
                 missing.append(f)
+            elif not (LOCAL / "autogen_airwin" / f).exists():
+                diffs.append(f)   # effect new in the manifest: copy it in
             elif not filecmp.cmp(up, LOCAL / "autogen_airwin" / f, shallow=False):
                 diffs.append(f)
         if diffs:

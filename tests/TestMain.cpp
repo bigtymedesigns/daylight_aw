@@ -443,17 +443,18 @@ void testBrowserData()
         if (e.isLatest) ++latest;
         if (juce::String (e.released) > newest) newest = e.released;
     }
-    check (newCount == 2 && findEffect ("punchydeluxe2")->isNew && findEffect ("pointydeluxe2")->isNew,
-           "New = the 2 effects added in 1.1.0 (" + juce::String (newCount) + ")");
-    check (recent == 24, "Last 6 months: 24 effects (" + juce::String (recent) + ")");
-    check (newest == "2026-11-14", "newest release date in the manifest");
+    check (newCount == 1 && findEffect ("meltdown")->isNew && ! findEffect ("punchydeluxe2")->isNew,
+           "New = the 1 effect added in 1.2.0 (" + juce::String (newCount) + ")");
+    check (recent == 22, "Last 6 months: 22 effects (" + juce::String (recent) + ")");
+    check (newest == "2026-11-27", "newest release date in the manifest");
+    check (findEffect ("meltdown")->isLatest && findEffect ("meltdown")->isRecent, "Meltdown is its own family, in Last 6 months");
     check (findEffect ("punchydeluxe2")->isLatest && ! findEffect ("punchydeluxe")->isLatest
            && findEffect ("pointydeluxe2")->isLatest && ! findEffect ("pointydeluxe")->isLatest,
            "PunchyDeluxe2 / PointyDeluxe2 are the latest of their families");
     check (findEffect ("ultralight3")->isRecent && findEffect ("bezeq4")->isRecent && ! findEffect ("purestgain")->isRecent,
            "Last 6 months reaches 6 months back from the newest effect");
 
-    check (latest == 425, "425 families, one latest version each (" + juce::String (latest) + ")");
+    check (latest == 426, "426 families, one latest version each (" + juce::String (latest) + ")");
     check (findEffect ("totape9")->isLatest && ! findEffect ("totape8")->isLatest && ! findEffect ("totape5")->isLatest,
            "ToTape9 is the latest ToTape");
     check (juce::String (findEffect ("totape8")->family) == "ToTape", "ToTape8 belongs to the ToTape family");
@@ -537,7 +538,7 @@ void testBrowserPanel()
 
     check (panel.getFolderKeys().contains ("New") && panel.getFolderKeys().contains ("Last6"), "New and Last 6 months shown");
     panel.showFolder ("New");
-    check (panel.getItems().size() == 2, "New lists the 2 added effects");
+    check (panel.getItems().size() == 1, "New lists the 1 added effect");
     panel.showFolder ("Last6");
     bool sorted = true;
     for (size_t i = 1; i < panel.getItems().size(); ++i)
@@ -545,11 +546,11 @@ void testBrowserPanel()
     size_t expected = 0;
     for (auto& e : getAllEffects())
         if (e.isRecent && settings->isListed (e)) ++expected;
-    check (panel.getItems().size() == expected && expected < 24 && sorted,
+    check (panel.getItems().size() == expected && expected < 22 && sorted,
            "Last 6 months: newest first, older versions hidden in the Latest view (" + juce::String ((int) expected) + ")");
     settings->setLatestOnly (false);
     panel.refresh();
-    check (panel.getItems().size() == 24, "Last 6 months, all versions: 24 effects");
+    check (panel.getItems().size() == 22, "Last 6 months, all versions: 22 effects");
 
     settings->setLatestOnly (true);
     panel.showFolder ("Tape");

@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
 set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Universal binary on macOS")
 
-project(Daylight_aw VERSION 1.1.0 LANGUAGES C CXX)
+project(Daylight_aw VERSION 1.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,7 +16,7 @@ option(DAYLIGHT_TSAN "Build with ThreadSanitizer" OFF)
 option(DAYLIGHT_WERROR "Treat warnings in Daylight_aw's own code as errors (CI)" OFF)
 
 # ---- JUCE (pinned version; upgrades are deliberate, tested steps) ---------------------------
-set(DAYLIGHT_JUCE_VERSION "8.0.15")
+set(DAYLIGHT_JUCE_VERSION "8.0.18-security")
 if(DEFINED DAYLIGHT_JUCE_DIR)
     add_subdirectory(${DAYLIGHT_JUCE_DIR} JUCE EXCLUDE_FROM_ALL)
 else()

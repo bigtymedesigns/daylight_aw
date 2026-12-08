@@ -1,7 +1,7 @@
 # Daylight_aw
 
 **Original Airwindows effects in a calm, dark interface.**
-A free, open-source VST3 / AU plugin by **big_tyme_designs**, with all 533 effects of Airwindows Consolidated.
+A free, open-source VST3 / AU plugin by **big_tyme_designs**, with all 534 effects of Airwindows Consolidated.
 Manual: `docs/Daylight_aw_Manual.pdf` (also in every download).
 
 - One Airwindows effect per instance, chosen from a searchable list (and changeable later): categories, favourites with
@@ -52,7 +52,7 @@ Tagged versions also appear under **Releases**. Install steps are in the zips (`
 
 ## Building locally
 
-Needs CMake 3.22+, a C++20 compiler and Python 3. JUCE 8.0.15 is fetched automatically.
+Needs CMake 3.22+, a C++20 compiler and Python 3. JUCE 8.0.18-security is fetched automatically.
 
 ```
 python3 tools/gen_effects.py

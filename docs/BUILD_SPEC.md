@@ -1,4 +1,4 @@
-# Daylight_aw build spec (1.1)
+# Daylight_aw build spec (1.2)
 
 ## Identity
 
@@ -11,7 +11,7 @@
 | AU type | `aufx Dlaw Btyd` (effect) |
 | Formats | VST3 (Windows x64, macOS universal), AU (macOS universal) |
 | macOS minimum | 10.13 |
-| Framework | JUCE 8.0.15 (pinned), C++20, CMake |
+| Framework | JUCE 8.0.18-security (pinned), C++20, CMake |
 | User folder | `Documents/big_tyme_designs/Daylight_aw/` (Presets, Themes/User, settings.json) |
 | Fonts | Inter 400/500/600/700 (interface), Jost 300/400 (logo), SIL OFL, embedded |
 
@@ -161,4 +161,5 @@ CI fails if the generated files are stale (`--check`).
 - **1.0.0** (2026-11-07): 531 effects, Default/Light/Dark/Original/User themes, user layouts, manual.
 - **1.1.0** (2026-11-26): deep-space look (Inter/Jost), Default + User themes only, three window sizes,
   collections, Latest versions only (families), New / Last 6 months, change effect, 533 effects.
+- **1.2.0** (2026-12-08): Meltdown (534 effects), Airwindows Consolidated d5f0b93, JUCE 8.0.18-security.
 - Details per version: `CHANGELOG.md`. Possible later: MIDI learn, signed/notarised Mac builds.

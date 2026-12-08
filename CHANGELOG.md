@@ -3,6 +3,16 @@
 All notable changes to Daylight_aw. Versions follow semantic versioning.
 Sessions and presets from every earlier version keep loading (tested with fixtures in `tests/fixtures`).
 
+## 1.2.0
+- **New effect: Meltdown** (Airwindows, 27 Nov 2026), in the **New** folder (Dynamics). Airwindows calls
+  it a tech demo of a zero-latency lookahead limiter: it looks ahead within each audio buffer, so how
+  it acts depends on the DAW's buffer size. Not meant for important material yet.
+- Updated Airwindows info texts (Effect info): BezEQ4, PunchyDeluxe2, Weave, WoodenChest and Meltdown.
+- Airwindows Consolidated pin updated to d5f0b93 (no changes to any other effect's code).
+- JUCE updated to 8.0.18-security (security fixes, e.g. protection against invalid host input).
+- Release builds now also attach the download zips when a release tag has no "v".
+- Sessions and presets from 1.0 and 1.1 load unchanged; the sound of every other effect is unchanged.
+
 ## 1.1.0
 - **Change effect**: click the effect name > *Change effect...* to pick another effect in the same
   instance (after a confirmation: the new effect starts at its defaults; automation on the track moves

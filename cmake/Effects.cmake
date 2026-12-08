@@ -614,6 +614,8 @@ set(DAYLIGHT_EFFECT_SOURCES
     third_party/airwin_consolidated/autogen_airwin/MatrixVerbProc.cpp
     third_party/airwin_consolidated/autogen_airwin/Melt.cpp
     third_party/airwin_consolidated/autogen_airwin/MeltProc.cpp
+    third_party/airwin_consolidated/autogen_airwin/Meltdown.cpp
+    third_party/airwin_consolidated/autogen_airwin/MeltdownProc.cpp
     third_party/airwin_consolidated/autogen_airwin/MidAmp.cpp
     third_party/airwin_consolidated/autogen_airwin/MidAmpProc.cpp
     third_party/airwin_consolidated/autogen_airwin/MidSide.cpp
@@ -1373,6 +1375,7 @@ set(DAYLIGHT_EFFECT_SOURCES
     src/generated/fx/mastering2.cpp
     src/generated/fx/matrixverb.cpp
     src/generated/fx/melt.cpp
+    src/generated/fx/meltdown.cpp
     src/generated/fx/midamp.cpp
     src/generated/fx/midside.cpp
     src/generated/fx/mojo.cpp
@@ -1672,6 +1675,7 @@ set(DAYLIGHT_DOC_FILES
     third_party/airwin_consolidated/awpdoc/BezEQ.txt doc_bezeq.txt
     third_party/airwin_consolidated/awpdoc/BezEQ2.txt doc_bezeq2.txt
     third_party/airwin_consolidated/awpdoc/BezEQ3.txt doc_bezeq3.txt
+    third_party/airwin_consolidated/awpdoc/BezEQ4.txt doc_bezeq4.txt
     third_party/airwin_consolidated/awpdoc/BeziComp.txt doc_bezicomp.txt
     third_party/airwin_consolidated/awpdoc/BigAmp.txt doc_bigamp.txt
     third_party/airwin_consolidated/awpdoc/Biquad.txt doc_biquad.txt
@@ -1941,6 +1945,7 @@ set(DAYLIGHT_DOC_FILES
     third_party/airwin_consolidated/awpdoc/Mastering2.txt doc_mastering2.txt
     third_party/airwin_consolidated/awpdoc/MatrixVerb.txt doc_matrixverb.txt
     third_party/airwin_consolidated/awpdoc/Melt.txt doc_melt.txt
+    third_party/airwin_consolidated/awpdoc/Meltdown.txt doc_meltdown.txt
     third_party/airwin_consolidated/awpdoc/MidAmp.txt doc_midamp.txt
     third_party/airwin_consolidated/awpdoc/MidSide.txt doc_midside.txt
     third_party/airwin_consolidated/awpdoc/Mojo.txt doc_mojo.txt
@@ -2127,10 +2132,12 @@ set(DAYLIGHT_DOC_FILES
     third_party/airwin_consolidated/awpdoc/VinylDither.txt doc_vinyldither.txt
     third_party/airwin_consolidated/awpdoc/VoiceOfTheStarship.txt doc_voiceofthestarship.txt
     third_party/airwin_consolidated/awpdoc/VoiceTrick.txt doc_voicetrick.txt
+    third_party/airwin_consolidated/awpdoc/Weave.txt doc_weave.txt
     third_party/airwin_consolidated/awpdoc/Weight.txt doc_weight.txt
     third_party/airwin_consolidated/awpdoc/Wider.txt doc_wider.txt
     third_party/airwin_consolidated/awpdoc/Wolfbot.txt doc_wolfbot.txt
     third_party/airwin_consolidated/awpdoc/WoodenBox.txt doc_woodenbox.txt
+    third_party/airwin_consolidated/awpdoc/WoodenChest.txt doc_woodenchest.txt
     third_party/airwin_consolidated/awpdoc/X2Buss.txt doc_x2buss.txt
     third_party/airwin_consolidated/awpdoc/XBandpass.txt doc_xbandpass.txt
     third_party/airwin_consolidated/awpdoc/XHighpass.txt doc_xhighpass.txt
